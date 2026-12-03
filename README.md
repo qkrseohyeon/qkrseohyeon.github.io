@@ -3,7 +3,7 @@
 GitHub Pages(Jekyll)로 운영하는 포트폴리오 사이트입니다.
 PDF 포트폴리오(1920 × 1080 슬라이드 18장)의 배치와 사진을 그대로 웹으로 옮겼습니다.
 
-- 첫 화면: 표지 → 목차 → 작품 슬라이드 전체 → Thank you (PDF와 같은 순서)
+- 첫 화면: 표지 → 목차(작품 썸네일) → Thank you. 썸네일을 누르면 그 작품 페이지로 이동합니다.
 - 작품별 페이지: `https://아이디.github.io/works/작품이름/` (그 작품의 슬라이드만 + 이전·다음 작업)
 - 화면 폭이 1000px보다 좁으면(휴대폰) 슬라이드가 위에서 아래로 읽는 세로 배치로 바뀝니다.
 - 사진을 누르면 크게 보이고, 유튜브 주소를 누르면 사이트 안에서 영상이 열립니다.
@@ -61,7 +61,7 @@ git push -u origin main
 | 사이트 이름, 설명, 주소 | `_config.yml` |
 | 이메일, 인스타그램 등 연락처 | `_config.yml`의 `contact` (값을 넣은 항목만 표시됨) |
 | 작품 설명, 작품 정보, 문제 해결 글 | `_projects/작품이름.html` |
-| 목차에 보이는 제목과 도구 | `_projects/작품이름.html` 맨 위의 `contents_title`, `contents_tools` |
+| 목차 썸네일의 제목·부제·도구·사진 | `_projects/작품이름.html` 맨 위의 `title`, `subtitle`, `tools`, `thumb`(없으면 `hero` 사진) |
 | 표지, Thank you 장 | `_layouts/home.html` |
 | 소개 페이지 | `about.md` |
 
@@ -117,18 +117,19 @@ git push -u origin main
 ```yaml
 key: 새작품이름                 # 파일 이름과 똑같이
 title: 작품 제목
-contents_title: 작품 제목 - 미디어파사드      # 목차에 보일 제목
-contents_tools: ( 언리얼 엔진 / 터치디자이너 )  # 목차 오른쪽 도구
+subtitle: 미디어파사드                # 목차 썸네일에서 제목 아래 작은 글씨
+tools: [언리얼 엔진, 터치디자이너]      # 목차 썸네일에 마우스를 올리면 보이는 도구
 order: 4                        # 목차와 첫 화면 순서 (작을수록 앞)
 summary: 링크 공유 시 보일 한 줄 설명
 hero: /assets/works/새작품이름/hero.jpg       # 링크 공유 시 보일 대표 이미지
+thumb: /assets/works/새작품이름/thumb.jpg     # (선택) 목차 썸네일. 없으면 hero 사용
 ```
 
 4. 아래 `<section class="slide">…</section>` 하나가 슬라이드 한 장입니다.
    필요한 장을 복사·삭제하고 글, 이미지 주소, 좌표를 고칩니다.
    첫 장의 `id="…"`는 `key`와 같게 적어야 목차에서 눌렀을 때 그 작품으로 이동합니다.
 
-목차는 작품 파일의 `contents_title`, `contents_tools`, `order`로 자동으로 만들어집니다.
+목차 썸네일은 작품 파일의 `title`, `subtitle`, `tools`, `thumb`(또는 `hero`), `order`로 자동으로 만들어집니다.
 
 ---
 

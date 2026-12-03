@@ -17,29 +17,30 @@ layout: default
   <p class="tx f24 w right abs" style="--x:1492; --y:716; --w:300; --lh:33;">{{ site.name }}<br>미디어아트 포트폴리오</p>
 </section>
 
-<!-- 목차: 작품 파일(_projects)의 contents_title, contents_tools 로 자동 생성 -->
+<!-- 목차: 작품 파일(_projects)의 order 순서로 썸네일 카드를 자동 생성. 누르면 작품 페이지로 이동 -->
 <section class="slide slide--contents" id="contents" aria-labelledby="contents-title">
   <div class="contents-box abs" style="--x:284; --y:198; --w:459; --h:120;" aria-hidden="true"></div>
   <h2 class="contents-title abs" id="contents-title" style="--x:312; --y:227.6;">Contents</h2>
-  <ol class="contents-list">
+  <ol class="ct-cards abs" style="--x:262; --y:345; --w:1396; --h:620;">
     {%- for w in works %}
-    {%- assign y = forloop.index0 | times: 130 | plus: 404 %}
-    <li>
-      <a class="contents-item" href="#{{ w.key }}">
-        <span class="tx f29 b center ct-num abs" style="--x:275; --y:{{ y }}; --w:60;">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
-        <span class="tx f29 b ct-title abs" style="--x:384; --y:{{ y }};">{{ w.contents_title | default: w.title }}</span>
-        <span class="tx f29 op8 ct-tools abs" style="--x:996; --y:{{ y }};">{{ w.contents_tools }}</span>
+    <li class="ct-item">
+      <span class="ct-num" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+      <a class="ct-card" href="{{ w.url | relative_url }}">
+        <img src="{{ w.thumb | default: w.hero | relative_url }}" alt="" loading="lazy">
+        <span class="ct-head">
+          <strong class="ct-card-title">{{ w.title }}</strong>
+          {%- if w.subtitle %}<span class="ct-sub">{{ w.subtitle }}</span>{% endif %}
+        </span>
+        {%- if w.tools %}
+        <ul class="ct-tools" aria-label="사용 도구">
+          {%- for t in w.tools %}<li>{{ t }}</li>{% endfor %}
+        </ul>
+        {%- endif %}
       </a>
     </li>
     {%- endfor %}
   </ol>
 </section>
-
-{% for w in works %}
-<div class="work" data-work="{{ w.key }}">
-{{ w.content }}
-</div>
-{% endfor %}
 
 <!-- 마지막 장 -->
 <section class="slide slide--thanks" aria-label="마지막 장">

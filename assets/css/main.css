@@ -108,7 +108,6 @@ img.abs { object-fit: cover; }
 
 /* Problem / Solution / Result 라벨 */
 .lb { font-weight: 800; letter-spacing: 0; }
-.tx.ct-num { font-weight: 800; letter-spacing: 0; }
 .lb.problem { color: var(--pink); }
 .lb.solution { color: var(--lime); }
 .lb.result { color: var(--yellow); }
@@ -153,10 +152,48 @@ img.abs { object-fit: cover; }
 
 .contents-box { background: #070707; }
 .contents-title { margin: 0; font-family: "Montserrat", var(--font); font-weight: 600; font-size: calc(43 * var(--u)); line-height: 1; color: #d7d5d6; }
-.contents-list { list-style: none; margin: 0; padding: 0; }
+/* 목차 썸네일: 마우스를 올리면 그 카드가 옆으로 펼쳐지며 도구 목록이 나타납니다 */
+.ct-cards { list-style: none; padding: 0; display: flex; gap: calc(36 * var(--u)); }
+.ct-item {
+  flex: 1 1 0; min-width: 0; display: flex; gap: calc(14 * var(--u));
+  transition: flex-grow .7s cubic-bezier(.2, .7, .2, 1);
+}
+.ct-item:hover, .ct-item:focus-within { flex-grow: 2.4; }
+.ct-num { flex: none; width: calc(40 * var(--u)); font-size: calc(29 * var(--u)); line-height: 1; font-weight: 800; color: var(--gray); }
+.ct-card {
+  position: relative; flex: 1; min-width: 0; overflow: hidden; isolation: isolate;
+  background: #111; color: var(--white); text-decoration: none;
+}
+.ct-card img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  filter: brightness(.5); transition: filter .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1);
+}
+.ct-card::after { /* 위·아래 글자가 사진 위에서 읽히도록 */
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, .55), transparent 32%, transparent 55%, rgba(0, 0, 0, .6));
+}
+.ct-head {
+  position: absolute; z-index: 2; top: calc(30 * var(--u)); left: calc(30 * var(--u)); right: calc(30 * var(--u));
+  display: flex; flex-direction: column; gap: calc(8 * var(--u));
+}
+.ct-card-title { font-size: calc(36 * var(--u)); line-height: 1.25; font-weight: 700; word-break: keep-all; }
+.ct-sub { font-size: calc(20 * var(--u)); line-height: 1.4; color: #d9d9d9; word-break: keep-all; }
+.ct-tools {
+  position: absolute; z-index: 2; left: calc(30 * var(--u)); bottom: calc(34 * var(--u));
+  list-style: none; margin: 0; padding: 0; white-space: nowrap;
+  font-size: calc(27 * var(--u)); line-height: 1.45; color: #e6e6e6;
+  opacity: 0; transform: translateY(calc(16 * var(--u)));
+  transition: opacity .35s ease, transform .35s ease;
+}
+.ct-item:hover .ct-card img, .ct-item:focus-within .ct-card img { filter: brightness(.72); }
+.ct-item:hover .ct-tools, .ct-item:focus-within .ct-tools {
+  opacity: 1; transform: none; transition: opacity .5s ease .25s, transform .5s ease .25s;
+}
+.ct-card:focus-visible { outline: 2px solid var(--white); outline-offset: calc(6 * var(--u)); }
+@media (hover: none) { .ct-tools { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ct-item, .ct-card img, .ct-tools { transition: none; } }
+.ct-card:focus-visible { outline: 2px solid var(--white); outline-offset: calc(6 * var(--u)); }
 .cover-title { margin: 0; font: inherit; }
-.contents-item { display: block; text-decoration: none; }
-.contents-item:hover .ct-title, .contents-item:focus-visible .ct-title { color: var(--white); text-decoration: underline; text-underline-offset: calc(5 * var(--u)); text-decoration-thickness: calc(1.5 * var(--u)); }
 .op8 { opacity: .8; }
 .m-only { display: none; }
 
@@ -218,11 +255,16 @@ img.abs { object-fit: cover; }
   .vals .tx + .tx { margin-top: 6px; }
   .ul.gap li + li { margin-top: 0; }
   .contents-title { font-size: 24px; margin-bottom: 8px; }
-  .contents-item { display: grid; grid-template-columns: 34px 1fr; gap: 2px 8px; }
-  .contents-item .ct-num { grid-row: span 2; text-align: left; }
   .slide--cover { min-height: 70vh; justify-content: center; }
-  .slide--contents .contents-item { padding: 10px 0; border-bottom: 1px solid #1c1c1c; }
-  .slide--contents .ct-tools { font-size: 14px; }
+  .ct-cards { display: grid; gap: 28px; }
+  .ct-item { display: block; }
+  .ct-num { display: block; width: auto; margin-bottom: 8px; font-size: 17px; }
+  .ct-card { display: block; aspect-ratio: 4 / 3; }
+  .ct-card img { height: 100%; }
+  .ct-head { top: 16px; left: 16px; right: 16px; gap: 4px; }
+  .ct-card-title { font-size: 20px; }
+  .ct-sub { font-size: 13px; }
+  .ct-tools { left: 16px; bottom: 14px; font-size: 14px; opacity: 1; transform: none; }
   .slide--thanks { min-height: 50vh; justify-content: center; align-items: center; text-align: center; }
   .slide--thanks .right { text-align: center; }
 }
