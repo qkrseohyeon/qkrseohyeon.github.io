@@ -12,7 +12,13 @@ thumb: /assets/works/jeong/thumb.jpg
 
 <!-- 1. 표지: 작품 정보 -->
 <section class="slide slide--hero" id="jeong" aria-label="静 (정)">
-  <img class="abs bleed" style="--x:0; --y:0; --w:1920; --h:1080;" src="{{ img }}hero.jpg" alt="어두운 전시장 안 세로형 모니터에 돌과 꽃으로 변한 관객의 모습이 비치고, 관객이 그 앞에 앉아 있는 장면">
+  <img class="abs bleed d-only" style="--x:0; --y:0; --w:1920; --h:1080;" src="{{ img }}hero.jpg" alt="어두운 전시장 안 세로형 모니터에 돌과 꽃으로 변한 관객의 모습이 비치고, 관객이 그 앞에 앉아 있는 장면">
+  <!-- 표지 영상: 사진 자리(--x --y --w --h)를 채우도록 --zoom 배 확대 (영상 좌우 검은 여백 제거) -->
+  <div class="vclip abs bleed" style="--x:552; --y:0; --w:814; --h:1080; --zoom:1.206;">
+    <video data-autoplay muted loop playsinline preload="none" aria-label="静 (정) 체험 영상: 관객이 모니터 앞 의자에 앉아 있자 화면 속 모습이 점차 돌로 변하는 장면">
+      <source src="{{ img }}cover.mp4" type="video/mp4">
+    </video>
+  </div>
   <p class="tx f20 abs" style="--x:109; --y:334;">2026 Kyoto Seika University 졸업 작품</p>
   <h2 class="tx f36 b w abs" style="--x:109; --y:368;">静 (정)</h2>
   <p class="tx f20 lt abs" style="--x:89; --y:503;">정지와 명상을 주제로 한 인터랙티브 아트 작품으로 <br class="l">관객이 화면 앞의 의자에 가만히 앉아 있으면 점차 <br class="l">‘돌’이 되어가며 다양한 시각적 효과를 체험할 수 <br class="l">있도록 제작하였습니다.</p>

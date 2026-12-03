@@ -67,6 +67,7 @@ img.abs { object-fit: cover; }
   width: calc(1920 / var(--w) * 100%);
   left: calc(var(--x) / var(--w) * -100%);
   top: calc(var(--y) / var(--h) * -100%);
+  transform: scale(var(--zoom, 1)); transform-origin: 50% 50%;
 }
 
 /* 글자: --s 글자 크기, --lh 줄 간격 (PDF 픽셀). --y 는 PDF 글자 상자 윗변 */
@@ -259,6 +260,7 @@ img.abs { object-fit: cover; }
   .cap { color: #9a9a9a; }
 
   .m-only { display: block; }
+  .d-only { display: none !important; }
   .cover-title .tx { display: block; }
   .vals .tx + .tx { margin-top: 6px; }
   .ul.gap li + li { margin-top: 0; }
