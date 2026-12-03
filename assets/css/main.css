@@ -74,6 +74,17 @@ img.abs { object-fit: cover; }
   left: calc(var(--x) / var(--w) * -100%);
   top: calc(var(--y) / var(--h) * -100%);
 }
+/* 지원하는 브라우저(크롬·엣지 등)는 영상 요소를 자리 크기에 딱 맞추고 영상 안에서 잘라 보여 줌.
+   (크게 키운 영상을 바깥 상자로 가리는 방식은 엣지에서 검은 화면이 될 수 있음) */
+@supports (object-view-box: inset(0px)) {
+  .vclip video {
+    inset: 0; width: 100% !important; height: 100%; object-fit: fill;
+    object-view-box: inset(
+      calc(var(--y) * 1px) calc((1920 - var(--x) - var(--w)) * 1px)
+      calc((1080 - var(--y) - var(--h)) * 1px) calc(var(--x) * 1px));
+  }
+  .vclip.vfill video { object-view-box: none; object-fit: cover; }
+}
 /* 영상이 그 자리 크기에 맞춰 만들어진 경우: 자르지 않고 꽉 채우기 */
 .vclip.vfill video { inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
