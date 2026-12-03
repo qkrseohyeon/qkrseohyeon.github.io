@@ -1,7 +1,7 @@
 # ─────────────────────────────────────────────
 # 사이트 기본 정보
 # ─────────────────────────────────────────────
-title: 박서현 미디어아트
+title: PARK SEOHYEON MEDIA ART PORTFOLIO
 name: 박서현
 name_en: Park Seohyeon
 description: >-
@@ -16,12 +16,12 @@ intro: >-
 
 # 저장소 이름이 "아이디.github.io"이면 url만 바꾸고 baseurl은 비워 두세요.
 # 다른 이름의 저장소(예: portfolio)라면 baseurl: "/portfolio"
-url: "https://USERNAME.github.io"
+url: "https://qkrseohyeon.github.io"
 baseurl: ""
 
 # 연락처: 값을 넣은 항목만 화면에 보입니다.
 contact:
-  email: ""         # 예: you@example.com
+  email: "qkrseohyeon@gmail.com"         # 예: you@example.com
   instagram: ""     # 아이디만, 예: seohyeon.media
   youtube: ""       # 채널 주소 전체
   github: ""        # 아이디만
