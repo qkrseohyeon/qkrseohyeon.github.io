@@ -161,6 +161,10 @@ img.abs { object-fit: cover; }
   .reveal > span { animation: line-up 1s cubic-bezier(.2, .7, .2, 1) calc(.2s + var(--d) * .14s) both; }
   .beam--draw { transform-origin: left center; animation: beam-draw 1.6s cubic-bezier(.6, 0, .2, 1) .7s both; }
   .dot--end { animation: dot-on .5s ease 2.15s both; }
+  /* 선이 글자 위를 지나갈 때 아래 글자가 나타남 */
+  .cover-sub > span { display: inline-block; animation: sub-in .9s cubic-bezier(.2, .7, .2, 1) 1.55s both; }
+  .cover-sub > span + br + span { animation-delay: 1.7s; }
+  @keyframes sub-in { from { opacity: 0; transform: translateY(calc(14 * var(--u))); } to { opacity: 1; transform: none; } }
   @keyframes line-up { from { transform: translateY(100%); } to { transform: none; } }
   @keyframes beam-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   @keyframes dot-on { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
@@ -285,6 +289,7 @@ img.abs { object-fit: cover; }
   .ct-card-title { font-size: 20px; }
   .ct-sub { font-size: 13px; }
   .ct-tools { left: 16px; bottom: 14px; font-size: 14px; opacity: 1; transform: none; }
+  .cover-sub > span, .cover-sub > span + br + span { animation-delay: .7s; } /* 휴대폰은 선이 없어 바로 */
   .end-line { padding: 48px 16px; }
   .end-line .dot { display: block; width: 9px; height: 9px; }
   .end-line .beam { display: block; height: 2px; margin: 0 -1px; }
