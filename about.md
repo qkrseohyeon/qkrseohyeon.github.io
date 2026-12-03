@@ -29,6 +29,6 @@ lead: Unreal Engine과 TouchDesigner를 기반으로 공간과 관객을 잇는 
 ## 연락
 
 {% include contact.html %}
-{% if site.contact.email == "" and site.contact.instagram == "" and site.contact.youtube == "" and site.contact.github == "" %}
+{% if site.contact.phone == "" and site.contact.email == "" and site.contact.instagram == "" and site.contact.youtube == "" and site.contact.github == "" %}
 <p class="empty-note">연락처는 <code>_config.yml</code>의 <code>contact</code> 항목에 적으면 이곳과 페이지 아래에 표시됩니다.</p>
 {% endif %}
