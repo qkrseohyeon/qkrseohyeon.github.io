@@ -78,7 +78,13 @@ thumb: /assets/works/jeong/thumb.jpg
 
 <!-- 5. 디벨롭 작업 -->
 <section class="slide slide--hero" aria-label="静 (정) 디벨롭 작업">
-  <img class="abs bleed" style="--x:0; --y:0; --w:1920; --h:1080;" src="{{ img }}develop.jpg" alt="바위를 뒤덮으며 자라난 풀과 꽃 덩어리" loading="lazy">
+  <img class="abs bleed d-only" style="--x:0; --y:0; --w:1920; --h:1080;" src="{{ img }}develop.jpg" alt="바위를 뒤덮으며 자라난 풀과 꽃 덩어리" loading="lazy">
+  <!-- 디벨롭 표지 영상 (810×1080): 가운데 사진 자리에 -->
+  <div class="vclip vfill abs bleed" style="--x:555; --y:0; --w:810; --h:1080;">
+    <video data-autoplay muted loop playsinline preload="none" aria-label="静 (정) 디벨롭 작업 영상: 손동작에 따라 돌이 부서졌다 복구되며 풀과 꽃이 자라나는 장면">
+      <source src="{{ img }}develop.mp4" type="video/mp4">
+    </video>
+  </div>
   <p class="tx f20 abs" style="--x:109; --y:334;">Media Pipe x Unreal Engine 활용</p>
   <h3 class="tx f36 b w abs" style="--x:109; --y:368;">静 (정) 디벨롭 작업</h3>
   <p class="tx f20 lt abs" style="--x:109; --y:474;">정적이었던 静(정)의 인터랙션을 동적으로 확장한 <br class="l">디벨롭 작업으로 TouchDesigner에서 Media Pipe의 <br class="l">손동작 데이터를 수집하고 OSC 통신을 통해 언리얼 <br class="l">엔진으로 전달하였습니다.<br><br>전달받은 손동작 데이터에 따라 돌의 파괴와 복구가 <br class="l">반복되고 그 과정에서 식물이 자라나는 인터랙티브 <br class="l">콘텐츠 입니다.</p>

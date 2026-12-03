@@ -145,6 +145,9 @@ img.abs { object-fit: cover; }
   background: linear-gradient(90deg, #ffffff 0%, #f0c3ab 51%, #93196a 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
+.end-line { display: flex; align-items: center; padding: calc(140 * var(--u)) calc(57 * var(--u)); }
+.end-line .dot { flex: none; width: calc(19 * var(--u)); height: calc(19 * var(--u)); }
+.end-line .beam { flex: 1; margin: 0 calc(-2 * var(--u)); }
 .beam { height: calc(3 * var(--u)); background: linear-gradient(90deg, #ffffff 0%, #f0c2a9 39%, #93196a 78%, #286584 100%); }
 
 /* 표지 · 목차 · 마지막 장 */
@@ -279,8 +282,9 @@ img.abs { object-fit: cover; }
   .ct-card-title { font-size: 20px; }
   .ct-sub { font-size: 13px; }
   .ct-tools { left: 16px; bottom: 14px; font-size: 14px; opacity: 1; transform: none; }
-  .slide--thanks { min-height: 50vh; justify-content: center; align-items: center; text-align: center; }
-  .slide--thanks .right { text-align: center; }
+  .end-line { padding: 48px 16px; }
+  .end-line .dot { display: block; width: 9px; height: 9px; }
+  .end-line .beam { display: block; height: 2px; margin: 0 -1px; }
 }
 
 /* ==========================================================
