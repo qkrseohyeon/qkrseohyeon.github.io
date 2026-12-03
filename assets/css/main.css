@@ -17,6 +17,8 @@
 
   /* 슬라이드 1px = 화면 폭의 1/1920 */
   --u: calc(100cqw / 1920);
+  /* 슬라이드(페이지) 사이 간격: 숫자를 키우면 더 넓어집니다 (슬라이드 높이 1080 기준) */
+  --slide-gap: calc(140 * var(--u));
   /* 글자 기준선 보정값 (Pretendard) */
   --k: 0.652;
 }
@@ -53,6 +55,7 @@ a { color: inherit; }
   position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden;
   container-type: inline-size; background: var(--black);
 }
+.slide + .slide { margin-top: var(--slide-gap); }
 .abs {
   position: absolute; margin: 0;
   left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u));
@@ -232,7 +235,7 @@ img.abs { object-fit: cover; }
     aspect-ratio: auto; overflow: visible; container-type: normal;
     padding: 56px 20px; display: flex; flex-direction: column; gap: 12px;
   }
-  .slide + .slide { border-top: 1px solid #161616; }
+  .slide + .slide { border-top: 1px solid #161616; margin-top: 24px; }
   .abs { position: static; width: auto; height: auto; margin: 0; }
   .tx { font-size: 15px; line-height: 1.7; margin: 0; white-space: normal; }
   .tx br.l { display: none; }
