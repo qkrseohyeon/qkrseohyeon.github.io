@@ -78,3 +78,24 @@
     document.documentElement.classList.remove("is-locked");
   });
 })();
+
+// 자동 재생 영상: 화면 가까이 오면 불러와 재생하고, 화면 밖으로 나가면 멈춥니다. (데이터 절약)
+(() => {
+  const videos = document.querySelectorAll("video[data-autoplay]");
+  if (!videos.length) return;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(({ target: v, isIntersecting }) => {
+      if (isIntersecting) {
+        if (v.preload === "none") { v.preload = "auto"; v.load(); }
+        if (!still) v.play().catch(() => {});
+      } else {
+        v.pause();
+      }
+    });
+  }, { rootMargin: "200px 0px" });
+  videos.forEach((v) => {
+    if (still) v.controls = true; // 동작 줄이기 설정이면 자동 재생 대신 재생 버튼
+    io.observe(v);
+  });
+})();

@@ -60,6 +60,14 @@ a { color: inherit; }
 }
 img.abs { object-fit: cover; }
 .zoom { cursor: zoom-in; }
+/* 슬라이드 크기(1920×1080) 영상에서 --x --y --w --h 영역만 잘라 보여 주기 */
+.vclip { overflow: hidden; background: var(--black); }
+.vclip video {
+  position: absolute; display: block; max-width: none; height: auto;
+  width: calc(1920 / var(--w) * 100%);
+  left: calc(var(--x) / var(--w) * -100%);
+  top: calc(var(--y) / var(--h) * -100%);
+}
 
 /* 글자: --s 글자 크기, --lh 줄 간격 (PDF 픽셀). --y 는 PDF 글자 상자 윗변 */
 .tx {
@@ -256,6 +264,8 @@ img.abs { object-fit: cover; }
   .ul.gap li + li { margin-top: 0; }
   .contents-title { font-size: 24px; margin-bottom: 8px; }
   .slide--cover { min-height: 70vh; justify-content: center; }
+  .vclip { position: relative; left: auto; top: auto; width: 100%; aspect-ratio: var(--w) / var(--h); }
+  .slide .vclip video { width: calc(1920 / var(--w) * 100%); }
   .ct-cards { display: grid; gap: 28px; }
   .ct-item { display: block; }
   .ct-num { display: block; width: auto; margin-bottom: 8px; font-size: 17px; }

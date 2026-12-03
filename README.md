@@ -97,6 +97,20 @@ git push -u origin main
 `assets/works/작품이름/` 안의 파일을 **같은 이름, 같은 비율**의 이미지로 덮어쓰면 됩니다.
 (가로 1600~2400px JPG, 한 장에 500KB 이하 권장)
 
+### 자동 재생 영상
+
+```html
+<div class="vclip abs" style="--x:120; --y:150; --w:1660; --h:805;">
+  <video data-autoplay muted loop playsinline preload="none" aria-label="영상 설명">
+    <source src="{{ img }}영상이름.mp4" type="video/mp4">
+  </video>
+</div>
+```
+
+- 1920×1080으로 뽑은 영상에서 `--x --y --w --h` 영역만 잘라 보여 줍니다. (영상 전체를 쓰려면 `--x:0; --y:0; --w:1920; --h:1080;`)
+- 소리 없이 반복 재생되고, 화면에 가까워질 때만 불러와서 데이터를 아낍니다.
+- GitHub는 파일 하나에 100MB까지 올릴 수 있습니다. 웹용으로는 20MB 이하를 권장합니다.
+
 ### 유튜브 링크
 
 ```liquid
