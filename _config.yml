@@ -42,11 +42,20 @@ defaults:
       type: projects
     values:
       layout: project
+  # ── 노트 숨기기 ──────────────────────────────
+  # 지금은 노트(글 목록과 글)를 사이트에 만들지 않습니다.
+  # 다시 보이게 하려면 아래 두 곳의 published: false 를 true 로 바꾸세요.
+  # (메뉴의 '노트'는 공개된 글이 하나라도 있으면 자동으로 나타납니다.)
   - scope:
       path: ""
       type: posts
     values:
       layout: post
+      published: false
+  - scope:
+      path: "notes"
+    values:
+      published: false
 
 exclude:
   - README.md

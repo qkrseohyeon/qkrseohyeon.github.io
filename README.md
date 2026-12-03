@@ -149,6 +149,8 @@ thumb: /assets/works/새작품이름/thumb.jpg     # (선택) 목차 썸네일. 
 
 ## 4. 노트(블로그 글) 쓰기
 
+> 지금은 노트가 숨겨져 있습니다. 다시 보이게 하려면 `_config.yml`의 `defaults`에 있는 `published: false` 두 곳을 `true`로 바꾸세요.
+
 `_posts` 폴더에 `2027-01-15-글-주소.md` 형식으로 파일을 만듭니다.
 
 ```markdown
