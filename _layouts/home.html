@@ -25,6 +25,7 @@ layout: default
     {%- for w in works %}
     <li class="ct-item">
       <span class="ct-num" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+      <span class="ct-glow" style="--img: url('{{ w.thumb | default: w.hero | relative_url }}');" aria-hidden="true"></span>
       <a class="ct-card" href="{{ w.url | relative_url }}">
         <img src="{{ w.thumb | default: w.hero | relative_url }}" alt="" loading="lazy">
         <span class="ct-head">

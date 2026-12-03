@@ -193,6 +193,15 @@ img.abs { object-fit: cover; }
   transition: flex-grow .7s cubic-bezier(.2, .7, .2, 1);
 }
 .ct-item:hover, .ct-item:focus-within { flex-grow: 2.4; }
+/* 마우스를 올리면 카드 뒤에서 썸네일 색으로 은은하게 번지는 빛 */
+.ct-item { position: relative; isolation: isolate; }
+.ct-glow {
+  position: absolute; z-index: -1; top: 0; right: 0; bottom: 0; left: calc(54 * var(--u));
+  background: var(--img) center / cover; pointer-events: none;
+  filter: blur(calc(48 * var(--u))) saturate(1.6); opacity: 0; transform: scale(.9);
+  transition: opacity .6s ease, transform .8s cubic-bezier(.2, .7, .2, 1);
+}
+.ct-item:hover .ct-glow, .ct-item:focus-within .ct-glow { opacity: .6; transform: scale(1.03); }
 .ct-num { flex: none; width: calc(40 * var(--u)); font-size: calc(29 * var(--u)); line-height: 1; font-weight: 800; color: var(--gray); }
 .ct-card {
   position: relative; flex: 1; min-width: 0; overflow: hidden; isolation: isolate;
@@ -295,6 +304,7 @@ img.abs { object-fit: cover; }
   .slide .vclip video { width: calc(1920 / var(--w) * 100%); }
   .slide .vclip.vfill video { width: 100%; }
   .ct-cards { display: grid; gap: 28px; }
+  .ct-glow { display: none; }
   .ct-item { display: block; }
   .ct-num { display: block; width: auto; margin-bottom: 8px; font-size: 17px; }
   .ct-card { display: block; aspect-ratio: 4 / 3; }
