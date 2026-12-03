@@ -139,6 +139,18 @@ img.abs { object-fit: cover; }
 .beam { height: calc(3 * var(--u)); background: linear-gradient(90deg, #ffffff 0%, #f0c2a9 39%, #93196a 78%, #286584 100%); }
 
 /* 표지 · 목차 · 마지막 장 */
+/* 표지 모션: 제목은 한 줄 아래에 가려져 있다가 올라오고, 선은 왼쪽에서 오른쪽으로 뻗는다 */
+.reveal { overflow: hidden; }
+.reveal > span { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .reveal > span { animation: line-up 1s cubic-bezier(.2, .7, .2, 1) calc(.2s + var(--d) * .14s) both; }
+  .beam--draw { transform-origin: left center; animation: beam-draw 1.6s cubic-bezier(.6, 0, .2, 1) .7s both; }
+  .dot--end { animation: dot-on .5s ease 2.15s both; }
+  @keyframes line-up { from { transform: translateY(100%); } to { transform: none; } }
+  @keyframes beam-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes dot-on { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+}
+
 .contents-box { background: #070707; }
 .contents-title { margin: 0; font-family: "Montserrat", var(--font); font-weight: 600; font-size: calc(43 * var(--u)); line-height: 1; color: #d7d5d6; }
 .contents-list { list-style: none; margin: 0; padding: 0; }
