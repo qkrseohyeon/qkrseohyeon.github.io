@@ -1,15 +1,11 @@
 <footer class="site-footer">
-  <div class="beam" aria-hidden="true"></div>
-  <div class="footer-row">
-    <p>{{ site.name }} {{ site.name_en }}<br>미디어아트 포트폴리오</p>
-    {% include contact.html %}
-    <p class="footer-copy">&copy; {{ site.time | date: "%Y" }} {{ site.name_en }}</p>
-  </div>
+  <p>&copy; {{ site.time | date: "%Y" }} {{ site.name }} {{ site.name_en }}</p>
+  {% include contact.html %}
 </footer>
-<dialog class="lightbox" aria-label="이미지 크게 보기">
-  <img alt="">
-  <p class="lightbox-caption"></p>
-  <button class="lightbox-close" type="button" aria-label="닫기">닫기</button>
-  <button class="lightbox-prev" type="button" aria-label="이전 이미지">이전</button>
-  <button class="lightbox-next" type="button" aria-label="다음 이미지">다음</button>
+<dialog class="viewer" aria-label="크게 보기">
+  <div class="viewer-stage"></div>
+  <p class="viewer-caption"></p>
+  <button class="viewer-close" type="button">닫기</button>
+  <button class="viewer-prev" type="button" aria-label="이전 이미지">이전</button>
+  <button class="viewer-next" type="button" aria-label="다음 이미지">다음</button>
 </dialog>

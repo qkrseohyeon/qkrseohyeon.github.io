@@ -1,16 +1,22 @@
 # 박서현 미디어아트 포트폴리오
 
-GitHub Pages(Jekyll)로 운영하는 포트폴리오 블로그입니다.
-작품은 `_projects` 폴더, 노트(블로그 글)는 `_posts` 폴더에 마크다운 파일로 들어 있어서, 파일만 추가하면 사이트가 자동으로 갱신됩니다.
+GitHub Pages(Jekyll)로 운영하는 포트폴리오 사이트입니다.
+PDF 포트폴리오(1920 × 1080 슬라이드 18장)의 배치와 사진을 그대로 웹으로 옮겼습니다.
+
+- 첫 화면: 표지 → 목차 → 작품 슬라이드 전체 → Thank you (PDF와 같은 순서)
+- 작품별 페이지: `https://아이디.github.io/works/작품이름/` (그 작품의 슬라이드만 + 이전·다음 작업)
+- 화면 폭이 1000px보다 좁으면(휴대폰) 슬라이드가 위에서 아래로 읽는 세로 배치로 바뀝니다.
+- 사진을 누르면 크게 보이고, 유튜브 주소를 누르면 사이트 안에서 영상이 열립니다.
 
 ```
-_config.yml          사이트 이름, 소개 문장, 주소, 연락처
-_projects/           작품 페이지 (작품 1개 = 파일 1개)
+_config.yml          사이트 이름, 주소, 연락처
+_projects/           작품 슬라이드 (작품 1개 = 파일 1개)
 _posts/              노트 글 (YYYY-MM-DD-제목.md)
 about.md             소개 페이지
 assets/works/        작품 이미지 (작품별 폴더)
 assets/css/main.css  디자인 (색은 맨 위 :root 에서 변경)
-_layouts, _includes  페이지 틀 (보통은 수정할 필요 없음)
+_layouts/home.html   표지 · 목차 · Thank you 슬라이드
+_includes            공통 조각 (보통은 수정할 필요 없음)
 ```
 
 ---
@@ -27,13 +33,9 @@ _layouts, _includes  페이지 틀 (보통은 수정할 필요 없음)
    Source를 **Deploy from a branch**, Branch를 **main / (root)** 로 고르고 **Save**를 누릅니다.
 5. 1~3분 뒤 `https://아이디.github.io` 에 사이트가 열립니다.
    진행 상황은 저장소의 **Actions** 탭에서 볼 수 있습니다. (초록색 체크면 완료)
-6. 마지막으로 `_config.yml`을 열어 연필 아이콘(Edit)을 누르고 `url`을 내 주소로 고칩니다.
 
-   ```yaml
-   url: "https://아이디.github.io"
-   ```
-
-   이 값은 카카오톡·인스타그램 등에 링크를 공유할 때 미리보기 이미지가 뜨게 해 줍니다.
+`_config.yml`의 `url`은 내 주소(`https://아이디.github.io`)로 적어 두어야 카카오톡·인스타그램에 링크를 공유할 때 미리보기 이미지가 뜹니다.
+올리기 전에 이 폴더의 `_config.yml`을 메모장 등으로 고쳐도 되고, 올린 뒤 GitHub에서 파일을 열어 연필 아이콘으로 고쳐도 됩니다.
 
 > 저장소 이름을 `portfolio`처럼 다르게 지었다면 주소는 `https://아이디.github.io/portfolio` 가 되고,
 > `_config.yml`의 `baseurl`을 `"/portfolio"`로 적어야 이미지와 링크가 깨지지 않습니다.
@@ -56,43 +58,77 @@ git push -u origin main
 
 | 바꾸고 싶은 것 | 고칠 파일 |
 | --- | --- |
-| 첫 화면 소개 문장, 사이트 설명 | `_config.yml`의 `intro`, `description` |
+| 사이트 이름, 설명, 주소 | `_config.yml` |
 | 이메일, 인스타그램 등 연락처 | `_config.yml`의 `contact` (값을 넣은 항목만 표시됨) |
-| 소개 페이지, 활동 이력, 도구 | `about.md` |
-| 작품 설명, 스펙, 트러블슈팅 | `_projects/작품.md` |
-| 색, 글자 크기 | `assets/css/main.css` 맨 위 `:root` |
+| 작품 설명, 작품 정보, 문제 해결 글 | `_projects/작품이름.html` |
+| 목차에 보이는 제목과 도구 | `_projects/작품이름.html` 맨 위의 `contents_title`, `contents_tools` |
+| 표지, Thank you 장 | `_layouts/home.html` |
+| 소개 페이지 | `about.md` |
 
-GitHub 웹에서 파일을 열고 연필 아이콘으로 바로 고친 뒤 **Commit changes**를 누르면 1~2분 뒤 사이트에 반영됩니다.
+### 글자 고치기
+
+`_projects/작품이름.html`을 열어 고치고 싶은 문장을 찾아 그대로 고치면 됩니다. (Ctrl+F로 문장 일부를 검색)
+
+```html
+<p class="tx f22 abs" style="--x:1059; --y:172;">첫 줄 <br class="l">둘째 줄</p>
+```
+
+- `<br class="l">` : PDF에서 줄이 바뀌는 자리입니다. 휴대폰에서는 무시되고 문장이 자연스럽게 이어집니다.
+- `<br><br>` : 문단 사이를 한 줄 띄웁니다. (휴대폰에서도 유지)
+- 슬라이드 밖으로 넘칠 만큼 글을 길게 늘리면 PDF와 달리 겹칠 수 있으니, 줄 수는 비슷하게 맞추는 것이 좋습니다.
+
+### 위치와 모양
+
+모든 요소는 PDF 슬라이드(가로 1920 × 세로 1080) 기준 좌표로 놓여 있습니다.
+화면 크기가 달라져도 슬라이드 전체가 같은 비율로 커지고 작아집니다.
+
+| 표기 | 뜻 |
+| --- | --- |
+| `--x`, `--y` | 왼쪽 위 기준 위치 (글자는 글자 윗선 기준) |
+| `--w`, `--h` | 이미지·상자의 폭과 높이 |
+| `f14` ~ `f96` | 글자 크기 (PDF의 pt 크기와 같음) |
+| `b` / `w` / `lt` | 굵게 / 흰색 / 밝은 회색 |
+| `lb problem` · `lb solution` · `lb result` | 분홍 · 연두 · 노랑 라벨 |
+| `zoom` | 누르면 크게 보이는 이미지 |
+| `m-only` | 휴대폰에서만 보이는 글 (이미지 안 글씨가 작을 때 설명용) |
+
+### 이미지 바꾸기
+
+`assets/works/작품이름/` 안의 파일을 **같은 이름, 같은 비율**의 이미지로 덮어쓰면 됩니다.
+(가로 1600~2400px JPG, 한 장에 500KB 이하 권장)
+
+### 유튜브 링크
+
+```liquid
+{% include yt.html id="영상ID" url="화면에 보일 주소" x=1600 y=767 %}
+```
+
+`id`는 `https://youtu.be/` 뒤의 글자입니다. 쇼츠처럼 세로 영상이면 `vertical=true`를 덧붙입니다.
 
 ---
 
 ## 3. 새 작품 추가하기
 
-1. 이미지를 `assets/works/새작품이름/` 폴더에 올립니다. (가로 1600~2400px JPG 권장, 한 장에 500KB 이하)
-2. `_projects/night-festival.md`를 복사해 `_projects/새작품이름.md`로 저장합니다.
+1. 이미지를 `assets/works/새작품이름/` 폴더에 올립니다.
+2. 비슷한 구성의 작품 파일(예: `_projects/night-festival.html`)을 복사해 `_projects/새작품이름.html`로 저장합니다.
    파일 이름이 주소가 됩니다. → `https://아이디.github.io/works/새작품이름/`
-3. 맨 위 `---` 사이의 값을 바꿉니다. 자주 쓰는 항목은 아래와 같습니다.
+3. 맨 위 `---` 사이의 값을 바꿉니다.
 
 ```yaml
+key: 새작품이름                 # 파일 이름과 똑같이
 title: 작품 제목
-order: 4                       # 첫 화면에 나오는 순서 (작을수록 위)
-kind: 미디어파사드, 전시 이름     # 첫 화면 제목 아래 한 줄
-year: 2027
-format: wide                   # wide(가로) / portrait(세로) / ultrawide(아주 넓은 파사드)
-surface: 투사면 1920 × 1080     # 첫 화면 오른쪽에 보이는 출력 규격
-cover: /assets/works/새작품이름/cover.jpg
-cover_ratio: "1920 / 1080"     # 첫 화면 썸네일 비율 = 실제 출력 비율
-hero: /assets/works/새작품이름/hero.jpg      # 작품 페이지 맨 위 큰 사진
-video:
-  id: 유튜브영상ID              # https://youtu.be/ 뒤의 글자
+contents_title: 작품 제목 - 미디어파사드      # 목차에 보일 제목
+contents_tools: ( 언리얼 엔진 / 터치디자이너 )  # 목차 오른쪽 도구
+order: 4                        # 목차와 첫 화면 순서 (작을수록 앞)
+summary: 링크 공유 시 보일 한 줄 설명
+hero: /assets/works/새작품이름/hero.jpg       # 링크 공유 시 보일 대표 이미지
 ```
 
-`specs`(작품 정보), `stills`(스틸컷), `sections`(제작 과정, Problem·Solution·Result)는
-기존 작품 파일의 형식을 그대로 따라 쓰면 됩니다. 필요 없는 항목은 지워도 됩니다.
+4. 아래 `<section class="slide">…</section>` 하나가 슬라이드 한 장입니다.
+   필요한 장을 복사·삭제하고 글, 이미지 주소, 좌표를 고칩니다.
+   첫 장의 `id="…"`는 `key`와 같게 적어야 목차에서 눌렀을 때 그 작품으로 이동합니다.
 
-- `sections`의 `layout: split` → 왼쪽 이미지, 오른쪽 글
-- `sections`에 `problem` / `solution` / `result`를 쓰면 분홍 → 보라 → 파랑 라벨로 표시됩니다.
-- `chapter: true` → 디벨롭 작업처럼 하위 작업을 영상과 함께 따로 소개하는 블록
+목차는 작품 파일의 `contents_title`, `contents_tools`, `order`로 자동으로 만들어집니다.
 
 ---
 
@@ -104,7 +140,7 @@ video:
 ---
 title: 글 제목
 summary: 목록에 보일 한 줄 요약
-project: jeong        # (선택) 관련 작품 파일 이름. 글 위에 작품 링크가 붙습니다.
+project: jeong        # (선택) 관련 작품의 key. 글 위에 작품 링크가, 작품 페이지 아래에 이 글 링크가 붙습니다.
 ---
 
 본문은 마크다운으로 씁니다.

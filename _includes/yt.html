@@ -1,0 +1,6 @@
+{%- comment -%}
+  유튜브 링크. 누르면 사이트 안에서 영상이 열립니다.
+  id: 영상 ID / url: 화면에 보일 주소 / x, y: 위치(유튜브 아이콘 왼쪽 위)
+  href: 주소가 youtu.be/ID 형식이 아닐 때만 / vertical: 세로(쇼츠) 영상이면 true
+{%- endcomment -%}
+<a class="yt tx f14 b abs" style="--x:{{ include.x }}; --y:{{ include.y }};" href="{% if include.href %}{{ include.href }}{% else %}https://youtu.be/{{ include.id }}{% endif %}" data-youtube="{{ include.id }}"{% if include.vertical %} data-vertical{% endif %} target="_blank" rel="noopener"><svg viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" rx="3.5" fill="#ff0000"/><path d="M8 4v6l5.2-3z" fill="#fff"/></svg><span>{{ include.url }}</span></a>

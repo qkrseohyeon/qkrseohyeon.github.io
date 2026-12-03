@@ -1,0 +1,123 @@
+---
+key: jeong
+title: 静 (정)
+contents_title: 静 (정) - 정지 인터랙션을 통한 명상 체험
+contents_tools: ( 터치디자이너 / Kinect V2 / 언리얼 엔진 / Media Pipe )
+order: 2
+summary: 의자에 가만히 앉아 있을수록 '돌'이 되어 가는 정지와 명상의 인터랙티브 아트. Kyoto Seika University 졸업 작품.
+hero: /assets/works/jeong/hero.jpg
+---
+{%- assign img = '/assets/works/jeong/' | relative_url -%}
+
+<!-- 1. 표지: 작품 정보 -->
+<section class="slide slide--hero" id="jeong" aria-label="静 (정)">
+  <img class="abs bleed" style="--x:0; --y:0; --w:1920; --h:1080;" src="{{ img }}hero.jpg" alt="어두운 전시장 안 세로형 모니터에 돌과 꽃으로 변한 관객의 모습이 비치고, 관객이 그 앞에 앉아 있는 장면">
+  <p class="tx f20 abs" style="--x:109; --y:334;">2026 Kyoto Seika University 졸업 작품</p>
+  <h2 class="tx f36 b w abs" style="--x:109; --y:368;">静 (정)</h2>
+  <p class="tx f20 lt abs" style="--x:89; --y:503;">정지와 명상을 주제로 한 인터랙티브 아트 작품으로 <br class="l">관객이 화면 앞의 의자에 가만히 앉아 있으면 점차 <br class="l">‘돌’이 되어가며 다양한 시각적 효과를 체험할 수 <br class="l">있도록 제작하였습니다.</p>
+
+  <div class="specs">
+    <span class="pill sm abs" style="--x:1450; --y:346;">WORK</span>
+    <p class="tx f22 lt abs" style="--x:1602; --y:348;">개인 프로젝트 (100%)<br>2025. 11 ~ 2026. 01 (3개월)</p>
+    <span class="pill abs" style="--x:1450; --y:442;">INFO</span>
+    <p class="tx f22 lt abs" style="--x:1602; --y:448;">인터랙티브 아트<br>65인치 모니터</p>
+    <span class="pill abs" style="--x:1450; --y:544;">TOOL</span>
+    <div class="vals">
+      <p class="tx f22 lt enr abs" style="--x:1602; --y:544;">TouchDesigner<br>Kinect V2</p>
+      <span class="line abs" style="--x:1581; --y:617.5; --w:195;" aria-hidden="true"></span>
+      <p class="tx f22 lt enr abs" style="--x:1602; --y:631;">Unreal Engine<br>Media Pipe</p>
+      <p class="tx f18 lt abs" style="--x:1601; --y:695;">(디벨롭 작업)</p>
+    </div>
+    <span class="pill abs" style="--x:1450; --y:765;">LINK</span>
+    {% include yt.html id="_3EegWQqJM8" url="https://youtu.be/_3EegWQqJM8?si=9de<br class='l'>38HM5VCefoaN6" x=1571 y=768 %}
+  </div>
+</section>
+
+<!-- 2. 전시 구조 · 사용 장치 -->
+<section class="slide" aria-label="전시 구조와 사용 장치">
+  <img class="abs zoom" style="--x:0; --y:0; --w:1920; --h:1080;" src="{{ img }}exhibit.jpg" alt="전시 구조: 모니터 앞 의자에 관객이 앉아 있는 3D 공간 / 사용 장치: 65인치 모니터, Kinect 센서, 스피커가 PC(TouchDesigner)에 연결된 구성도" loading="lazy">
+  <p class="tx f20 lt m-only">의자에 앉는 순간, 화면 속 관객의 모습이 돌로 변하며 체험이 시작됩니다. 관객이 의자에 오래 앉아 있을수록 돌 위로 파티클, 잔디, 꽃 등이 시간차를 두고 등장하며, 체험에 대한 몰입을 유도합니다.</p>
+</section>
+
+<!-- 3. Kinect 기반 인터랙션 플로우차트 -->
+<section class="slide" aria-label="Kinect 기반 인터랙션 플로우차트">
+  <img class="abs zoom" style="--x:0; --y:0; --w:1920; --h:1080;" src="{{ img }}flowchart.jpg" alt="Kinect 기반 인터랙션 플로우차트: Kinect V2로 관절 데이터를 받아 관객이 의자에 앉아 정지해 있는지 판단하고, 10초 이상 정지하면 반딧불이 파티클, 30초 이상이면 바위 위로 풀과 꽃이 피어나며, 움직이면 기본 화면으로 돌아가는 흐름" loading="lazy">
+  <p class="tx f24 abs" style="--x:105; --y:136;">Kinect를 활용해 관객의 위치와 움직임을 감지하고 상태에 따라 시각, 청각 콘텐츠를 제어 <br class="l">명상이라는 주제에 맞춰 정지 상태 유지 시간에 따라 보여지는 시각적 연출이 달라지도록 구현</p>
+</section>
+
+<!-- 4. 트러블슈팅 -->
+<section class="slide" aria-label="静 (정) 트러블슈팅">
+  <h3 class="tx f32 b w abs" style="--x:122; --y:87;">트러블슈팅</h3>
+  <p class="tx f24 abs" style="--x:122; --y:142;">Kinect 데이터 처리 및 3D 렌더링 구조 개선</p>
+  <p class="tx f20 lb problem abs" style="--x:122; --y:241;">Problem</p>
+  <ul class="tx f22 ul gap abs" style="--x:155; --y:283;">
+    <li>체험자가 가만히 앉아 있어도 Kinect 관절 좌표의 미세한 변화로 인해 움직임이 감지되는 문제</li>
+    <li>고정된 크기의 돌을 사용하여 체험자의 실제 신체 크기가 시각적으로 반영되지 않아 몰입감 저하</li>
+    <li>TouchDesigner만으로 자연물을 사실적인 3D 그래픽으로 표현하는 데 발생한 제작상의 한계</li>
+  </ul>
+  <p class="tx f20 lb solution abs" style="--x:122; --y:505;">Solution</p>
+  <ul class="tx f22 ul gap abs" style="--x:155; --y:549;">
+    <li><b>움직임 판별 로직 개선:</b> Kinect의 Hip 좌표 변화량에 임계값을 적용하여 미세한 좌표 흔들림을 실제 움직임과 구분하도록 수정</li>
+    <li><b>체험자별 오브젝트 크기 조절:</b> Kinect에서 얻은 머리 위치 데이터를 기준으로 돌의 크기를 결정하는 로직 추가</li>
+    <li><b>3D 렌더링 구조 개선:</b> 이후 디벨롭 작업에서 TouchDesigner의 실시간 데이터 처리와 Unreal Engine의 3D 렌더링을 분리하는 방식으로 시스템 테스트 진행</li>
+  </ul>
+  <p class="tx f20 lb result abs" style="--x:122; --y:789;">Result</p>
+  <ul class="tx f22 ul gap abs" style="--x:155; --y:835;">
+    <li>Kinect 센서의 미세한 좌표 변화로 발생하던 불필요한 움직임 감지를 줄여 정지 상태 판별의 안정성 개선</li>
+    <li>체험자의 신체 정보에 따라 돌의 크기가 달라지도록 구성하여 개인별 특성을 반영한 인터랙션 구현</li>
+    <li>Unreal Engine을 활용한 3D 렌더링 구조를 테스트하여 실시간 인터랙션과 사실적인 자연물 표현을 결합할 수 있는 제작 방향 검토</li>
+  </ul>
+</section>
+
+<!-- 5. 디벨롭 작업 -->
+<section class="slide slide--hero" aria-label="静 (정) 디벨롭 작업">
+  <img class="abs bleed" style="--x:0; --y:0; --w:1920; --h:1080;" src="{{ img }}develop.jpg" alt="바위를 뒤덮으며 자라난 풀과 꽃 덩어리" loading="lazy">
+  <p class="tx f20 abs" style="--x:109; --y:334;">Media Pipe x Unreal Engine 활용</p>
+  <h3 class="tx f36 b w abs" style="--x:109; --y:368;">静 (정) 디벨롭 작업</h3>
+  <p class="tx f20 lt abs" style="--x:109; --y:474;">정적이었던 静(정)의 인터랙션을 동적으로 확장한 <br class="l">디벨롭 작업으로 TouchDesigner에서 Media Pipe의 <br class="l">손동작 데이터를 수집하고 OSC 통신을 통해 언리얼 <br class="l">엔진으로 전달하였습니다.<br><br>전달받은 손동작 데이터에 따라 돌의 파괴와 복구가 <br class="l">반복되고 그 과정에서 식물이 자라나는 인터랙티브 <br class="l">콘텐츠 입니다.</p>
+
+  <div class="specs">
+    <span class="pill sm abs" style="--x:1440; --y:346;">WORK</span>
+    <p class="tx f22 lt abs" style="--x:1592; --y:352;">개인 프로젝트 (100%)<br>2026</p>
+    <span class="pill abs" style="--x:1440; --y:442;">INFO</span>
+    <p class="tx f22 lt abs" style="--x:1592; --y:448;">인터랙티브 아트</p>
+    <span class="pill abs" style="--x:1440; --y:544;">TOOL</span>
+    <p class="tx f22 lt enr abs" style="--x:1592; --y:544;">Unreal Engine<br>Media Pipe</p>
+    <span class="pill abs" style="--x:1440; --y:655;">LINK</span>
+    {% include yt.html id="SIfC4ac2_o0" href="https://youtube.com/shorts/SIfC4ac2_o0" vertical=true url="https://youtube.com/shorts/SIfC4ac2_o0?<br class='l'>feature=share" x=1561 y=658 %}
+  </div>
+</section>
+
+<!-- 6. 인터랙션 시스템 구조 -->
+<section class="slide" aria-label="인터랙션 시스템 구조">
+  <img class="abs zoom" style="--x:0; --y:0; --w:1920; --h:1080;" src="{{ img }}system.jpg" alt="인터랙션 시스템 구조: TouchDesigner가 웹캠 손동작에서 주먹 상태, 상하 이동, 회전값을 계산해 OSC로 보내고, Unreal Engine 블루프린트가 그 값으로 돌 파괴·복구 시퀀스와 식물 성장, Rock Actor 회전을 제어하는 흐름" loading="lazy">
+  <p class="tx f22 abs" style="--x:98; --y:125;">TouchDesigner에서 데이터 처리와 실시간 렌더링을 전부 처리하던 기존 시스템에서 <br class="l">Media Pipe 데이터 처리와 실시간 렌더링을 각각 TouchDesigner와 Unreal Engine으로 분리한 인터랙션 시스템을 구현</p>
+</section>
+
+<!-- 7. 트러블슈팅 (디벨롭) -->
+<section class="slide" aria-label="静 (정) 디벨롭 트러블슈팅">
+  <h3 class="tx f32 b w abs" style="--x:128; --y:73;">트러블슈팅</h3>
+  <p class="tx f24 abs" style="--x:128; --y:128;">OSC 신호 중복 실행 및 수신 중단 문제 해결</p>
+  <p class="tx f20 lb problem abs" style="--x:138; --y:207;">Problem</p>
+  <ul class="tx f22 ul gap abs" style="--x:171; --y:249;">
+    <li>TouchDesigner에서 전송한 OSC 신호가 초당 수십 회 반복 수신되면서 동일한 인터랙션이 중복 실행되는 문제</li>
+    <li>콘텐츠 실행 초기에는 OSC 신호가 정상적으로 수신되었으나, 일정 시간이 지나면 신호 수신이 중단되는 문제</li>
+  </ul>
+  <p class="tx f20 lb solution abs" style="--x:138; --y:371;">Solution</p>
+  <p class="tx f22 abs sub" style="--x:138; --y:415;">1. 인터랙션 중복 실행 방지</p>
+  <ul class="tx f22 ul abs" style="--x:171; --y:473;">
+    <li>OSC 신호를 수신할 때마다 인터랙션이 실행되는 문제를 해결하기 위해, Unreal Engine의 Do Once 노드를 활용해 <br class="l">동일한 신호가 반복 수신되더라도 인터랙션이 한 번만 실행되도록 제한</li>
+  </ul>
+  <p class="tx f22 abs" style="--x:171; --y:541;">이후 신호가 변경되면 Reset하여 다음 인터랙션을 실행할 수 있도록 로직을 구성</p>
+  <p class="tx f22 abs sub" style="--x:138; --y:628;">2. OSC 수신 안정성 개선</p>
+  <ul class="tx f22 ul abs" style="--x:171; --y:686;">
+    <li>Create OSC Server 노드에서 생성한 서버 객체가 참조되지 않아 Garbage Collection 대상이 되는 문제를 확인</li>
+  </ul>
+  <p class="tx f22 abs" style="--x:171; --y:725;">이를 해결하기 위해 Return Value를 멤버 변수에 저장하고, 블루프린트 실행 중 서버 객체에 대한 참조가 유지되도록 수정</p>
+  <p class="tx f20 lb result abs" style="--x:138; --y:825;">Result</p>
+  <ul class="tx f22 ul gap abs" style="--x:171; --y:871;">
+    <li>반복적으로 수신되는 OSC 신호에 의한 인터랙션 중복 실행 방지 및 신호 변화에 따른 정상적인 인터랙션 동작 구현</li>
+    <li>OSC Server 객체의 참조를 유지하여 실행 중 발생하던 신호 수신 중단 문제 해결</li>
+    <li>OSC 통신과 인터랙션 실행 로직의 안정성을 개선하여 지속적인 사용자 입력에 대응할 수 있는 시스템 구현</li>
+  </ul>
+</section>

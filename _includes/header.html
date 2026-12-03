@@ -1,8 +1,8 @@
 <header class="site-header">
-  <a class="site-name" href="{{ '/' | relative_url }}">{{ site.name }}<span>{{ site.name_en }}</span></a>
+  <a class="site-name" href="{{ '/' | relative_url }}">{{ site.name_en | upcase }}</a>
   <nav class="site-nav" aria-label="주요 메뉴">
     {%- assign here = page.url | default: "/" -%}
-    <a href="{{ '/' | relative_url }}#works" {% if here == '/' or page.collection == 'projects' %}aria-current="page"{% endif %}>작업</a>
+    <a href="{{ '/' | relative_url }}#contents" {% if here == '/' or page.collection == 'projects' %}aria-current="page"{% endif %}>작업</a>
     <a href="{{ '/notes/' | relative_url }}" {% if here contains '/notes/' %}aria-current="page"{% endif %}>노트</a>
     <a href="{{ '/about/' | relative_url }}" {% if here == '/about/' %}aria-current="page"{% endif %}>소개</a>
   </nav>

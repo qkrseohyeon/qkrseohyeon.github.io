@@ -1,60 +1,80 @@
-// 영상: 클릭하면 그때 유튜브를 불러옵니다.
-document.addEventListener("click", (e) => {
-  const btn = e.target.closest(".video-poster");
-  if (!btn) return;
-  const id = btn.dataset.youtube;
-  const iframe = document.createElement("iframe");
-  iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&playsinline=1`;
-  iframe.title = btn.dataset.title || "작품 영상";
-  iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen";
-  iframe.allowFullscreen = true;
-  iframe.referrerPolicy = "strict-origin-when-cross-origin";
-  btn.replaceWith(iframe);
-  iframe.focus();
-});
-
-// 이미지 크게 보기
+// 이미지 크게 보기 + 유튜브 영상 보기 (하나의 창을 같이 씁니다)
 (() => {
-  const box = document.querySelector(".lightbox");
-  if (!box || typeof box.showModal !== "function") return;
-  const imgs = [...document.querySelectorAll("img[data-zoom]")];
-  if (!imgs.length) return;
-  const view = box.querySelector("img");
-  const cap = box.querySelector(".lightbox-caption");
-  let i = 0;
-  let opener = null;
+  const viewer = document.querySelector("dialog.viewer");
+  if (!viewer) return;
+  const stage = viewer.querySelector(".viewer-stage");
+  const caption = viewer.querySelector(".viewer-caption");
+  let group = [];
+  let index = 0;
 
-  const captionOf = (img) => img.closest("figure")?.querySelector("figcaption")?.textContent.trim() || img.alt || "";
-  const show = (n) => {
-    i = (n + imgs.length) % imgs.length;
-    view.src = imgs[i].currentSrc || imgs[i].src;
-    view.alt = imgs[i].alt;
-    cap.textContent = captionOf(imgs[i]);
-  };
-  const open = (img) => {
-    opener = img;
-    box.classList.toggle("is-single", imgs.length < 2);
-    show(imgs.indexOf(img));
-    box.showModal();
+  const showImage = () => {
+    const src = group[index];
+    stage.replaceChildren();
+    const img = document.createElement("img");
+    img.src = src.currentSrc || src.src;
+    img.alt = src.alt;
+    stage.append(img);
+    caption.textContent = src.alt;
   };
 
-  imgs.forEach((img) => {
-    img.tabIndex = 0;
-    img.setAttribute("role", "button");
-    img.setAttribute("aria-label", `${img.alt || "이미지"} 크게 보기`);
-    img.addEventListener("click", () => open(img));
-    img.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(img); }
-    });
+  const open = () => {
+    if (!viewer.open) viewer.showModal();
+    document.documentElement.classList.add("is-locked");
+  };
+
+  // 이미지: 같은 슬라이드 안의 확대 가능한 이미지끼리 넘겨 봅니다.
+  document.addEventListener("click", (e) => {
+    const img = e.target.closest("img.zoom");
+    if (!img) return;
+    const slide = img.closest(".slide") || document;
+    group = [...slide.querySelectorAll("img.zoom")];
+    index = group.indexOf(img);
+    viewer.classList.remove("is-video", "is-vertical");
+    viewer.classList.toggle("is-single", group.length < 2);
+    showImage();
+    open();
   });
 
-  box.querySelector(".lightbox-close").addEventListener("click", () => box.close());
-  box.querySelector(".lightbox-prev").addEventListener("click", () => show(i - 1));
-  box.querySelector(".lightbox-next").addEventListener("click", () => show(i + 1));
-  box.addEventListener("click", (e) => { if (e.target === box) box.close(); });
-  box.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowLeft") show(i - 1);
-    if (e.key === "ArrowRight") show(i + 1);
+  // 유튜브: 클릭하면 사이트 안에서 재생합니다. (Ctrl/⌘ 클릭은 유튜브 새 탭)
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest("a[data-youtube]");
+    if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    const frame = document.createElement("iframe");
+    frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(link.dataset.youtube)}?autoplay=1&rel=0&playsinline=1`;
+    frame.title = "작품 영상";
+    frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    frame.allowFullscreen = true;
+    stage.replaceChildren(frame);
+    caption.replaceChildren();
+    const out = document.createElement("a");
+    out.href = link.href;
+    out.target = "_blank";
+    out.rel = "noopener";
+    out.textContent = "유튜브에서 보기";
+    caption.append(out);
+    viewer.classList.add("is-video");
+    viewer.classList.toggle("is-vertical", link.hasAttribute("data-vertical"));
+    open();
   });
-  box.addEventListener("close", () => { view.removeAttribute("src"); opener?.focus(); });
+
+  const step = (d) => {
+    if (viewer.classList.contains("is-video") || group.length < 2) return;
+    index = (index + d + group.length) % group.length;
+    showImage();
+  };
+  viewer.querySelector(".viewer-prev").addEventListener("click", () => step(-1));
+  viewer.querySelector(".viewer-next").addEventListener("click", () => step(1));
+  viewer.querySelector(".viewer-close").addEventListener("click", () => viewer.close());
+  viewer.addEventListener("click", (e) => {
+    if (e.target === viewer || e.target === stage) viewer.close();
+  });
+  viewer.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") step(-1);
+    if (e.key === "ArrowRight") step(1);
+  });
+  viewer.addEventListener("close", () => {
+    stage.replaceChildren(); // 영상 정지
+    document.documentElement.classList.remove("is-locked");
+  });
 })();

@@ -1,17 +1,13 @@
 # ─────────────────────────────────────────────
 # 사이트 기본 정보
 # ─────────────────────────────────────────────
-title: PARK SEOHYEON MEDIA ART PORTFOLIO
+title: 박서현 미디어아트 포트폴리오
 name: 박서현
 name_en: Park Seohyeon
 description: >-
   미디어파사드와 인터랙티브 아트를 만드는 박서현의 포트폴리오.
   TouchDesigner와 Unreal Engine으로 영상과 실시간 인터랙션을 만듭니다.
 lang: ko
-
-# 첫 화면 소개 문장 (자유롭게 고치세요)
-intro: >-
-  Unreal Engine과 TouchDesigner를 기반으로 공간과 관객을 잇는 미디어아트 크리에이터 박서현입니다
 
 # 저장소 이름이 "아이디.github.io"이면 url만 바꾸고 baseurl은 비워 두세요.
 # 다른 이름의 저장소(예: portfolio)라면 baseurl: "/portfolio"
