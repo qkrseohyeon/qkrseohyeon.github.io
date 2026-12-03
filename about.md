@@ -1,7 +1,7 @@
 ---
 layout: page
 title: 소개
-lead: Unreal Engine과 TouchDesigner를 기반으로 공간과 관객을 잇는 테크니컬 아티스트 박서현입니다. 
+lead: Unreal Engine과 TouchDesigner를 기반으로 공간과 관객을 잇는 미디어아트 크리에이터 박서현입니다. 
 
 ---
 
