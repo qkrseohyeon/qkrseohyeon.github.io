@@ -1,0 +1,106 @@
+---
+layout: default
+---
+{%- assign works = site.projects | sort: "order" -%}
+{%- assign idx = 0 -%}
+{%- for w in works -%}{%- if w.url == page.url -%}{%- assign idx = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+{%- assign next_idx = idx | plus: 1 -%}
+{%- if next_idx >= works.size -%}{%- assign next_idx = 0 -%}{%- endif -%}
+{%- assign next = works[next_idx] -%}
+
+<article class="project project--{{ page.hero_layout | default: 'wide' }}">
+  <header class="project-head">
+    <figure class="project-hero">
+      <img src="{{ page.hero | relative_url }}" alt="{{ page.hero_alt | escape }}" fetchpriority="high" decoding="async" data-zoom>
+    </figure>
+    <div class="project-titles">
+      <p class="project-context">{{ page.context }}</p>
+      <h1 class="project-title">{{ page.title }}</h1>
+      {%- if page.title_en %}<p class="project-title-en" lang="en">{{ page.title_en }}</p>{% endif %}
+    </div>
+  </header>
+
+  <div class="project-overview">
+    <div class="prose project-body">
+      {{ content }}
+    </div>
+    <aside class="project-specs" aria-label="작품 정보">
+      {% include specs.html specs=page.specs tools=page.tools %}
+    </aside>
+  </div>
+
+  {%- if page.video %}
+  <section class="project-video" aria-label="작품 영상">
+    {% include video.html id=page.video.id poster=page.video.poster title=page.title vertical=page.video.vertical %}
+  </section>
+  {%- endif %}
+
+  {%- if page.stills %}
+  <section class="stills" aria-labelledby="stills-title">
+    <h2 id="stills-title" class="section-title">스틸컷</h2>
+    <div class="stills-grid" style="--cols: {{ page.stills.columns | default: 2 }};">
+      {%- for src in page.stills.images %}
+      <img src="{{ src | relative_url }}" alt="{{ page.title }} 스틸컷 {{ forloop.index }}" loading="lazy" decoding="async" data-zoom>
+      {%- endfor %}
+    </div>
+    {%- if page.stills.caption %}<div class="stills-caption">{{ page.stills.caption | markdownify }}</div>{% endif %}
+  </section>
+  {%- endif %}
+
+  {%- for s in page.sections %}
+  {%- if s.chapter %}
+  <section class="chapter" aria-labelledby="sec-{{ forloop.index }}">
+    <div class="chapter-media">
+      {%- if s.video %}
+        {% include video.html id=s.video.id poster=s.video.poster title=s.title vertical=s.video.vertical %}
+      {%- elsif s.image %}
+        {% include figure.html src=s.image alt=s.title %}
+      {%- endif %}
+    </div>
+    <div class="chapter-text">
+      {%- if s.subtitle %}<p class="project-context">{{ s.subtitle }}</p>{% endif %}
+      <h2 id="sec-{{ forloop.index }}" class="chapter-title">{{ s.title }}</h2>
+      {%- if s.text %}<div class="prose">{{ s.text | markdownify }}</div>{% endif %}
+      {%- if s.specs or s.tools %}{% include specs.html specs=s.specs tools=s.tools %}{% endif %}
+    </div>
+  </section>
+  {%- else %}
+  <section class="process process--{{ s.layout | default: 'stacked' }}" aria-labelledby="sec-{{ forloop.index }}">
+    <header class="process-head">
+      <h2 id="sec-{{ forloop.index }}" class="section-title">{{ s.title }}</h2>
+      {%- if s.subtitle %}<p class="process-subtitle">{{ s.subtitle }}</p>{% endif %}
+    </header>
+    <div class="process-body">
+      {%- if s.figures %}
+      <div class="figures figures--{{ s.figures_layout | default: 'stack' }}">
+        {%- for f in s.figures %}{% include figure.html src=f.src caption=f.caption alt=f.alt %}{% endfor %}
+      </div>
+      {%- endif %}
+      {%- if s.text or s.problem or s.note %}
+      <div class="process-text">
+        {%- if s.text %}<div class="prose">{{ s.text | markdownify }}</div>{% endif %}
+        {%- if s.problem %}
+        <dl class="psr">
+          <div class="psr-row psr-row--problem"><dt>Problem</dt><dd>{{ s.problem | markdownify }}</dd></div>
+          <div class="psr-row psr-row--solution"><dt>Solution</dt><dd>{{ s.solution | markdownify }}</dd></div>
+          <div class="psr-row psr-row--result"><dt>Result</dt><dd>{{ s.result | markdownify }}</dd></div>
+        </dl>
+        {%- endif %}
+        {%- if s.note %}{% assign np = site.posts | where: "key", s.note | first %}{% if np %}<a class="text-link" href="{{ np.url | relative_url }}">노트에서 자세히 읽기: {{ np.title }}</a>{% endif %}{% endif %}
+      </div>
+      {%- endif %}
+    </div>
+  </section>
+  {%- endif %}
+  {%- endfor %}
+
+  {%- if next and next.url != page.url %}
+  <nav class="next-work" aria-label="다음 작업">
+    <a href="{{ next.url | relative_url }}">
+      <span class="next-label">다음 작업</span>
+      <span class="next-title">{{ next.title }}</span>
+      <span class="screen screen--next" style="--ratio: {{ next.cover_ratio | default: '16 / 9' }}; --img: url('{{ next.cover | relative_url }}');"><img src="{{ next.cover | relative_url }}" alt="" loading="lazy" decoding="async"></span>
+    </a>
+  </nav>
+  {%- endif %}
+</article>

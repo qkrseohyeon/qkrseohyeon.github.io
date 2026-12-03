@@ -1,0 +1,14 @@
+<dl class="specs">
+  {%- for s in include.specs %}
+  <div class="spec">
+    <dt>{{ s.label }}</dt>
+    <dd>{{ s.value }}</dd>
+  </div>
+  {%- endfor %}
+  {%- if include.tools %}
+  <div class="spec">
+    <dt>도구</dt>
+    <dd><ul class="tools">{% for t in include.tools %}<li>{{ t }}</li>{% endfor %}</ul></dd>
+  </div>
+  {%- endif %}
+</dl>

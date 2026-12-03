@@ -1,0 +1,15 @@
+{%- comment -%}
+  사용법: include video.html 에 id(유튜브 영상 ID), poster(이미지 경로), title, vertical(세로 영상이면 true)을 넘깁니다.
+  poster를 비워 두면 유튜브 썸네일을 씁니다. 클릭하기 전에는 영상 플레이어를 불러오지 않습니다.
+{%- endcomment -%}
+<div class="video{% if include.vertical %} video--vertical{% endif %}">
+  <button class="video-poster" type="button" data-youtube="{{ include.id }}" data-title="{{ include.title | escape }}" aria-label="{{ include.title | escape }} 영상 재생">
+    {%- if include.poster %}
+    <img src="{{ include.poster | relative_url }}" alt="" loading="lazy" decoding="async">
+    {%- else %}
+    <img class="is-thumb" src="https://i.ytimg.com/vi/{{ include.id }}/hqdefault.jpg" alt="" loading="lazy" decoding="async">
+    {%- endif %}
+    <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>영상 재생</span>
+  </button>
+  <a class="video-link" href="https://youtu.be/{{ include.id }}" rel="noopener">유튜브에서 보기</a>
+</div>

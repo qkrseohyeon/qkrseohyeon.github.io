@@ -1,0 +1,62 @@
+# ─────────────────────────────────────────────
+# 사이트 기본 정보
+# ─────────────────────────────────────────────
+title: 박서현 미디어아트
+name: 박서현
+name_en: Park Seohyeon
+description: >-
+  미디어파사드와 인터랙티브 아트를 만드는 박서현의 포트폴리오.
+  TouchDesigner와 Unreal Engine으로 영상과 실시간 인터랙션을 만듭니다.
+lang: ko
+
+# 첫 화면 소개 문장 (자유롭게 고치세요)
+intro: >-
+  미디어파사드와 인터랙티브 아트를 만듭니다.
+  TouchDesigner와 Unreal Engine으로 영상과 실시간 인터랙션을 다룹니다.
+
+# 저장소 이름이 "아이디.github.io"이면 url만 바꾸고 baseurl은 비워 두세요.
+# 다른 이름의 저장소(예: portfolio)라면 baseurl: "/portfolio"
+url: "https://USERNAME.github.io"
+baseurl: ""
+
+# 연락처: 값을 넣은 항목만 화면에 보입니다.
+contact:
+  email: ""         # 예: you@example.com
+  instagram: ""     # 아이디만, 예: seohyeon.media
+  youtube: ""       # 채널 주소 전체
+  github: ""        # 아이디만
+
+# ─────────────────────────────────────────────
+# 빌드 설정 (보통은 건드릴 필요 없음)
+# ─────────────────────────────────────────────
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+timezone: Asia/Seoul
+permalink: /notes/:title/
+
+collections:
+  projects:
+    output: true
+    permalink: /works/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: project
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle
+  - node_modules

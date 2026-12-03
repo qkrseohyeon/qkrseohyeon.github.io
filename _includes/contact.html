@@ -1,0 +1,9 @@
+{%- assign c = site.contact -%}
+{%- if c.email != "" or c.instagram != "" or c.youtube != "" or c.github != "" -%}
+<ul class="contact-list">
+  {%- if c.email != "" %}<li><a href="mailto:{{ c.email }}">{{ c.email }}</a></li>{% endif -%}
+  {%- if c.instagram != "" %}<li><a href="https://www.instagram.com/{{ c.instagram }}/" rel="noopener">Instagram @{{ c.instagram }}</a></li>{% endif -%}
+  {%- if c.youtube != "" %}<li><a href="{{ c.youtube }}" rel="noopener">YouTube</a></li>{% endif -%}
+  {%- if c.github != "" %}<li><a href="https://github.com/{{ c.github }}" rel="noopener">GitHub @{{ c.github }}</a></li>{% endif -%}
+</ul>
+{%- endif -%}
