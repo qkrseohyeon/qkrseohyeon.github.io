@@ -101,6 +101,10 @@
     });
   });
   videos.forEach((v) => {
+    // 재생할 수 없는 영상이면 숨겨서 아래 깔린 사진이 보이게 합니다.
+    const fail = () => { v.closest(".vclip").hidden = true; };
+    v.addEventListener("error", fail);
+    v.querySelectorAll("source").forEach((s) => s.addEventListener("error", fail));
     if (still) v.controls = true; // 동작 줄이기 설정이면 자동 재생 대신 재생 버튼
     loader.observe(v);
     player.observe(v);

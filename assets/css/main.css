@@ -65,6 +65,9 @@ img.abs { object-fit: cover; }
 .zoom { cursor: zoom-in; }
 /* 슬라이드 크기(1920×1080) 영상에서 --x --y --w --h 영역만 잘라 보여 주기 */
 .vclip { overflow: hidden; background: var(--black); }
+/* 사진 위에 겹친 영상: 첫 장면이 나오기 전까지 투명 → 아래 사진이 보임. 클릭은 사진(확대 보기)으로 */
+.still-fallback + .vclip { background: none; pointer-events: none; }
+.vclip[hidden] { display: none; }
 .vclip video {
   position: absolute; display: block; max-width: none; height: auto;
   width: calc(1920 / var(--w) * 100%);
