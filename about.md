@@ -24,7 +24,7 @@ lead: Unreal Engine과 TouchDesigner를 기반으로 공간과 관객을 잇는 
 | --- | --- |
 | 리얼타임 콘텐츠 | TouchDesigner, Unreal Engine |
 | 3D | Blender |
-| 영상 생성과 편집 | HiggsField, Premiere Pro |
+| 영상 생성과 편집 | Higgsfield, Premiere Pro |
 
 ## 연락
 
