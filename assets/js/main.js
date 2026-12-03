@@ -79,23 +79,30 @@
   });
 })();
 
-// 자동 재생 영상: 화면 가까이 오면 불러와 재생하고, 화면 밖으로 나가면 멈춥니다. (데이터 절약)
+// 자동 재생 영상: 한 화면 앞에서 미리 불러오고, 화면에 보일 때만 재생합니다. (데이터 절약)
 (() => {
   const videos = document.querySelectorAll("video[data-autoplay]");
   if (!videos.length) return;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const io = new IntersectionObserver((entries) => {
+  const loader = new IntersectionObserver((entries) => {
     entries.forEach(({ target: v, isIntersecting }) => {
-      if (isIntersecting) {
-        if (v.preload === "none") { v.preload = "auto"; v.load(); }
-        if (!still) v.play().catch(() => {});
-      } else {
-        v.pause();
-      }
+      if (!isIntersecting) return;
+      v.preload = "auto";
+      v.load();
+      if (v.dataset.visible && !still) v.play().catch(() => {});
+      loader.unobserve(v);
     });
-  }, { rootMargin: "200px 0px" });
+  }, { rootMargin: "100% 0px" });
+  const player = new IntersectionObserver((entries) => {
+    entries.forEach(({ target: v, isIntersecting }) => {
+      if (isIntersecting) v.dataset.visible = "1"; else delete v.dataset.visible;
+      if (isIntersecting && !still) v.play().catch(() => {});
+      else v.pause();
+    });
+  });
   videos.forEach((v) => {
     if (still) v.controls = true; // 동작 줄이기 설정이면 자동 재생 대신 재생 버튼
-    io.observe(v);
+    loader.observe(v);
+    player.observe(v);
   });
 })();
