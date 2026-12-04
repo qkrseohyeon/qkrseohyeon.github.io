@@ -63,16 +63,17 @@ a { color: inherit; }
 }
 img.abs { object-fit: cover; }
 .zoom { cursor: zoom-in; }
-/* 슬라이드 크기(1920×1080) 영상에서 --x --y --w --h 영역만 잘라 보여 주기 */
+/* 슬라이드 크기(1920×1080) 영상에서 --x --y --w --h 영역만 잘라 보여 주기
+   영상 속 위치·크기가 화면 자리와 다르면 --sx --sy --sw --sh 로 따로 지정 */
 .vclip { overflow: hidden; background: var(--black); }
 /* 사진 위에 겹친 영상: 첫 장면이 나오기 전까지 투명 → 아래 사진이 보임. 클릭은 사진(확대 보기)으로 */
 .still-fallback + .vclip { background: none; pointer-events: none; }
 .vclip[hidden] { display: none; }
 .vclip video {
   position: absolute; display: block; max-width: none; height: auto;
-  width: calc(1920 / var(--w) * 100%);
-  left: calc(var(--x) / var(--w) * -100%);
-  top: calc(var(--y) / var(--h) * -100%);
+  width: calc(1920 / var(--sw, var(--w)) * 100%);
+  left: calc(var(--sx, var(--x)) / var(--sw, var(--w)) * -100%);
+  top: calc(var(--sy, var(--y)) / var(--sh, var(--h)) * -100%);
 }
 /* 지원하는 브라우저(크롬·엣지 등)는 영상 요소를 자리 크기에 딱 맞추고 영상 안에서 잘라 보여 줌.
    (크게 키운 영상을 바깥 상자로 가리는 방식은 엣지에서 검은 화면이 될 수 있음) */
@@ -80,8 +81,8 @@ img.abs { object-fit: cover; }
   .vclip video {
     inset: 0; width: 100% !important; height: 100%; object-fit: fill;
     object-view-box: inset(
-      calc(var(--y) * 1px) calc((1920 - var(--x) - var(--w)) * 1px)
-      calc((1080 - var(--y) - var(--h)) * 1px) calc(var(--x) * 1px));
+      calc(var(--sy, var(--y)) * 1px) calc((1920 - var(--sx, var(--x)) - var(--sw, var(--w))) * 1px)
+      calc((1080 - var(--sy, var(--y)) - var(--sh, var(--h))) * 1px) calc(var(--sx, var(--x)) * 1px));
   }
   .vclip.vfill video { object-view-box: none; object-fit: cover; }
 }
