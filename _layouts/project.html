@@ -28,7 +28,7 @@ layout: default
 {%- endif %}
 
 <nav class="work-nav" aria-label="다른 작업">
-  <a href="{{ prev.url | relative_url }}">이전 작업<strong>{{ prev.title }}</strong></a>
+  <a data-nav="prev" href="{{ prev.url | relative_url }}">이전 작업<strong>{{ prev.title }}</strong></a>
   <a class="to-list" href="{{ '/' | relative_url }}#contents">전체 목차</a>
-  <a class="next" href="{{ next.url | relative_url }}">다음 작업<strong>{{ next.title }}</strong></a>
+  <a class="next" data-nav="next" href="{{ next.url | relative_url }}">다음 작업<strong>{{ next.title }}</strong></a>
 </nav>

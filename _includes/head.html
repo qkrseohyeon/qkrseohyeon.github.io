@@ -26,4 +26,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&display=swap&text=Contents">
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+{%- assign all_works = site.projects | sort: "order" %}
+<script type="application/json" id="works-data">[{%- for w in all_works -%}{"key":{{ w.key | jsonify }},"title":{{ w.title | jsonify }},"url":{{ w.url | relative_url | jsonify }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]</script>
 <script src="{{ '/assets/js/main.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

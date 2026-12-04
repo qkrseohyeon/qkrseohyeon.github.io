@@ -110,3 +110,56 @@
     player.observe(v);
   });
 })();
+
+// 회사별 작품 순서: 주소 뒤에 ?order=jeong,gwangju-lantern,night-festival (또는 기본 순서 번호로 ?order=2,3,1)
+// 한 번 들어오면 같은 창에서는 순서가 유지되고(목차 번호, 이전/다음 작업), ?order=default 로 기본 순서로 돌아갑니다.
+(() => {
+  const data = document.getElementById("works-data");
+  if (!data) return;
+  const works = JSON.parse(data.textContent);
+  const keys = works.map((w) => w.key);
+  const STORE = "work-order";
+  const param = new URLSearchParams(location.search).get("order");
+  try {
+    if (param !== null) {
+      const picked = [];
+      param.split(",").map((t) => t.trim()).forEach((t) => {
+        const k = /^\d+$/.test(t) ? keys[Number(t) - 1] : t;
+        if (keys.includes(k) && !picked.includes(k)) picked.push(k);
+      });
+      if (picked.length) sessionStorage.setItem(STORE, [...picked, ...keys.filter((k) => !picked.includes(k))].join(","));
+      else sessionStorage.removeItem(STORE);
+    }
+  } catch (e) { /* 저장소를 못 쓰는 환경이면 기본 순서 */ }
+  let order;
+  try { order = (sessionStorage.getItem(STORE) || "").split(",").filter((k) => keys.includes(k)); } catch (e) { order = []; }
+  if (!order.length) return;
+  order = [...order, ...keys.filter((k) => !order.includes(k))];
+
+  // 목차 카드 순서와 번호
+  const list = document.querySelector(".ct-cards");
+  if (list) {
+    order.forEach((k, i) => {
+      const li = list.querySelector(`.ct-item[data-key="${k}"]`);
+      if (!li) return;
+      list.append(li);
+      const num = li.querySelector(".ct-num");
+      if (num) num.textContent = String(i + 1).padStart(2, "0");
+    });
+  }
+
+  // 작품 페이지의 이전/다음 작업
+  const here = document.querySelector(".work[data-work]")?.dataset.work;
+  const i = order.indexOf(here);
+  if (i >= 0) {
+    const set = (sel, k) => {
+      const a = document.querySelector(`.work-nav [data-nav="${sel}"]`);
+      const w = works.find((x) => x.key === k);
+      if (!a || !w) return;
+      a.href = w.url;
+      a.querySelector("strong").textContent = w.title;
+    };
+    set("prev", order[(i - 1 + order.length) % order.length]);
+    set("next", order[(i + 1) % order.length]);
+  }
+})();

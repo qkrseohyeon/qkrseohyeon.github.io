@@ -23,7 +23,7 @@ layout: default
   <h2 class="contents-title abs" id="contents-title" style="--x:312; --y:227.6;">Contents</h2>
   <ol class="ct-cards abs" style="--x:262; --y:345; --w:1396; --h:620;">
     {%- for w in works %}
-    <li class="ct-item">
+    <li class="ct-item" data-key="{{ w.key }}">
       <span class="ct-num" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
       <span class="ct-glow" style="--img: url('{{ w.thumb | default: w.hero | relative_url }}');" aria-hidden="true"></span>
       <a class="ct-card" href="{{ w.url | relative_url }}">
